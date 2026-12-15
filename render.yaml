@@ -5,6 +5,8 @@ services:
     runtime: node
     plan: free
     branch: main
+    # A failing test keeps the last good version live.
+    autoDeployTrigger: checksPass
     buildCommand: npm install && npm run heroku-postbuild
     startCommand: node app.js
     envVars:
