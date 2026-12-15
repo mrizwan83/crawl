@@ -33,7 +33,7 @@ const Home = () => {
           <figure className="hero-map">
             <RouteMap venues={top.venues.map((id) => venues[id])} label={`Map of ${top.title}`} />
             <figcaption>
-              <span>Top voted</span>
+              <span>{top.votecount ? "Top voted" : "Featured"}</span>
               <Link to={`/crawl/${top._id}`}>{top.title}</Link>
             </figcaption>
           </figure>

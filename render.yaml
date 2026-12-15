@@ -1,0 +1,20 @@
+# Hosting setup for render.com
+services:
+  - type: web
+    name: crawl
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run heroku-postbuild
+    startCommand: node app.js
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SEED
+        value: "true"
+      - key: SECRET_OR_KEY
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
