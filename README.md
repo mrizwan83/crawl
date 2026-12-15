@@ -2,6 +2,8 @@
 
 Plan your next outing, stop by stop. Find food, bar and city crawls other people have mapped out, or string together your own favorite places.
 
+**[Open Crawl](https://crawl-qfz8.onrender.com)** (it runs on free hosting, so the first visit can take up to a minute to load)
+
 ![The Crawl home page, with a map of the top-voted crawl](docs/home.jpg)
 
 ## What you can do
