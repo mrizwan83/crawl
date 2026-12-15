@@ -30,7 +30,7 @@ a:hover { color: var(--orange-deep); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
 h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
 h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
-h3 { font-size: 1.25rem; font-weight: 600; }
+h3, .venue-card h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: normal; }
 p { overflow-wrap: anywhere; }
 .muted { color: var(--muted); font-size: .9rem; }
 .lead { font-size: 1.15rem; max-width: 60ch; }

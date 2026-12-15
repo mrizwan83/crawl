@@ -11,7 +11,10 @@
         "frontend": "npm start --prefix frontend",
         "dev": "concurrently \"npm run server\" \"npm run frontend\"",
         "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm install --prefix frontend --legacy-peer-deps && npm run build --prefix frontend",
-        "test": "node --test test/security.test.js"
+        "test": "node --test test/security.test.js",
+        "test:e2e": "playwright test",
+        "test:smoke": "playwright test --grep @smoke",
+        "test:watch": "playwright test --ui"
     },
     "author": "Mohammad Rizwan, Tara Oliver, Victor Cheng, Tom Leger",
     "license": "ISC",
@@ -30,6 +33,8 @@
         "validator": "^13.7.0"
     },
     "devDependencies": {
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "^1.66.0",
         "mongodb-memory-server-core": "^12.0.0",
         "nodemon": "^2.0.19"
     }

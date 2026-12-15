@@ -1,5 +1,7 @@
 # Crawl
 
+[![Tests](https://github.com/mrizwan83/crawl/actions/workflows/tests.yml/badge.svg)](https://mrizwan83.github.io/crawl/)
+
 Plan your next outing, stop by stop. Find food, bar and city crawls other people have mapped out, or string together your own favorite places.
 
 **[Open Crawl](https://crawl-qfz8.onrender.com)** (it runs on free hosting, so the first visit can take up to a minute to load)
@@ -41,6 +43,18 @@ You need Node 18 or newer and a MongoDB database.
 ## Tests
 
 `npm test` starts the API on a throwaway database and checks who can see and change what. The first run downloads MongoDB.
+
+The browser tests use [Playwright](https://playwright.dev/) to go through the site as a visitor would, on a computer and a phone, and check accessibility with axe. They also use a throwaway database:
+
+```
+npx playwright install chromium
+npm run build --prefix frontend
+npm run test:smoke   # the quick, most important checks
+npm run test:e2e     # every browser test
+npm run test:watch   # pick tests and watch them run, step by step
+```
+
+Everything runs on GitHub for every change. **[See the latest test report](https://mrizwan83.github.io/crawl/)**: pick a test to see its steps, watch the recording, or open the full replay with the test code beside it.
 
 ## Made by
 

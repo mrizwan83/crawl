@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 import { matches, useTitle } from "../util/helpers";
 import Photo from "./Photo";
 
-export const VenueCard = ({ venue }) => (
+// The heading level depends on the page, so screen readers hear the levels in order.
+export const VenueCard = ({ venue, heading: Heading = "h3" }) => (
   <article className="card venue-card">
     <Photo src={venue.image} />
     <div className="card-body">
-      <h3><Link className="card-link" to={`/venueShow/${venue._id}`}>{venue.name}</Link></h3>
+      <Heading><Link className="card-link" to={`/venueShow/${venue._id}`}>{venue.name}</Link></Heading>
       <p className="card-text">{venue.description}</p>
       <p className="muted">{venue.cost} · {venue.address}</p>
     </div>
@@ -28,7 +29,7 @@ const Venues = () => {
         <Link className="button button-quiet" to="/venueCreate">Add a venue</Link>
       </div>
       {shown.length
-        ? <div className="grid">{shown.map((venue) => <VenueCard key={venue._id} venue={venue} />)}</div>
+        ? <div className="grid">{shown.map((venue) => <VenueCard key={venue._id} venue={venue} heading="h2" />)}</div>
         : <div className="empty"><p>{venues.length ? "No venues match that." : "There are no venues yet."}</p></div>}
     </div>
   );
